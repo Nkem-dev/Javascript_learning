@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        text-align: center;
+    }
+    h3{
+        color: #000000;
+        font-size: 4rem;
+    }
+
+    h2{
+        color: blue;
+        font-size:4rem;
+    }
+
+    button{
+        padding: 10px 20px;
+        font-size: 2rem;
+    }
+</style>
+<body>
+    <div class="container">
+        <div>
+            <h3>Click the button!</h3>
+        </div>
+
+        <div>
+            <h2 id="count">0</h2>
+        </div>
+
+        <div>
+            <button onclick="increaseCount()">+</button>
+             <button onclick="decreaseCount()">-</button>
+             <button onclick="resetCount()">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        // increase count button
+        function increaseCount() {
+            if (count < 20) { 
+               count++;
+              document.getElementById('count').innerHTML = count;
+            } else {
+             alert (`You have reached the maximum count of ${count}`);
+           }
+             
+        }
+
+        // decrease count button
+        function decreaseCount() {
+           if (count > 0) { 
+             count--;
+            document.getElementById('count').innerHTML = count;
+           } 
+        } 
+
+    //    reset count button
+        function resetCount() {
+            count = 0; 
+            document.getElementById('count').innerHTML = count;
+        }
+  
+    //    increase count every 5 seconds
+    setInterval(() => {
+        if (count < 20) {
+            count++;
+            document.getElementById('count').innerHTML = count;
+        } else {
+            alert(`You have reached the maximum count of ${count}`);
+        }
+    }, 5000);
+
+    // decrease count every 5 seconds 
+    // setInterval(() => {
+    //     if (count > 0) { 
+    //          count--;
+    //         document.getElementById('count').innerHTML = count;
+    //        } 
+        
+    // }, 5000);
+     
+    </script>
+</body>
+</html>
